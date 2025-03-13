@@ -1,0 +1,25 @@
+<div class="form-container">
+  <%= form_with(model: @student, local: true) do |form| %>
+    <h2><%= @student.new_record? ? "Добавить студента" : "Редактировать студента" %></h2>
+
+    <div class="form-group">
+      <%= form.label :full_name, "ФИО" %>
+      <%= form.text_field :full_name, class: "form-control", required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :group, "Группа" %>
+      <%= form.text_field :group, class: "form-control", required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :attendance, "Посещаемость (%)" %>
+      <%= form.number_field :attendance, class: "form-control", min: 0, max: 100, required: true %>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit @student.new_record? ? "Добавить" : "Сохранить", class: "btn submit" %>
+      <%= link_to "Отмена", students_path, class: "btn cancel" %>
+    </div>
+  <% end %>
+</div>

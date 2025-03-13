@@ -1,0 +1,13 @@
+ru:
+  activerecord:
+    errors:
+      models:
+        student:
+          attributes:
+            full_name:
+              blank: "не может быть пустым"
+              invalid: "должно содержать только русские буквы, пробелы и дефисы"
+  date:
+    day_names:
+      [воскресенье, понедельник, вторник, среда, четверг, пятница, суббота]
+    abbr_day_names: [вс, пн, вт, ср, чт, пт, сб]

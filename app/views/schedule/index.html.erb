@@ -1,0 +1,67 @@
+<div class="schedule-container">
+  <h1>Расписание занятий</h1>
+
+  <% @lessons.each do |week, lessons_by_week| %>
+    <h2 class="schedule-week">Неделя <%= week %></h2>
+
+    <% lessons_by_week.group_by(&:date).each do |date, lessons_by_day| %>
+      <% is_today = date == Date.today %>
+      <div class="schedule-day <%= 'today' if is_today %>" id="day-<%= date %>">
+        <div class="schedule-day-header">
+          <span class="schedule-day-name"><%= l(date, format: "%A", locale: :ru) %></span>
+          <span class="schedule-day-date"><%= l(date, format: "%d.%m.%Y") %></span>
+        </div>
+
+        <% lessons_by_day.each do |lesson| %>
+          <div class="schedule-lesson">
+            <div class="schedule-time">
+              <span class="start-time"><%= lesson.time_slot %></span>
+            </div>
+            <div class="schedule-details">
+              <span class="schedule-subject"><%= lesson.subject %></span>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+</div>
+
+<script>
+  function smoothScrollTo(targetPosition, duration = 800) {
+    let startPosition = window.scrollY;
+    let distance = targetPosition - startPosition;
+    let startTime = null;
+
+    function animation(currentTime) {
+      if (!startTime) startTime = currentTime;
+      let timeElapsed = currentTime - startTime;
+      let progress = Math.min(timeElapsed / duration, 1);
+      window.scrollTo(0, startPosition + distance * easeOutCubic(progress));
+
+      if (progress < 1) {
+        requestAnimationFrame(animation);
+      }
+    }
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 200); // Плавное замедление в конце
+    }
+
+    requestAnimationFrame(animation);
+  }
+
+  function scrollToToday() {
+    setTimeout(function() { 
+      let todayElement = document.querySelector(".schedule-day.today");
+      if (todayElement) {
+        let offset = 90; // Отступ сверху
+        let elementPosition = todayElement.getBoundingClientRect().top + window.scrollY - offset;
+        smoothScrollTo(elementPosition);
+      }
+    }, 100);
+  }
+
+  window.onload = scrollToToday;
+  document.addEventListener("turbo:load", scrollToToday);
+</script>

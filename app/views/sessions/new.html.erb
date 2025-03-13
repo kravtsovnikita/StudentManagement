@@ -1,0 +1,23 @@
+<div class="container">
+  <div class="auth-form">
+    <h2>Авторизация</h2>
+
+    <% if flash[:alert] %>
+      <p class="alert alert-danger"><%= flash[:alert] %></p>
+    <% end %>
+
+    <%= form_with url: login_path do |f| %>
+      <div>
+        <%= f.label :username, "Логин" %>
+        <%= f.text_field :username, required: true %>
+      </div>
+
+      <div>
+        <%= f.label :password, "Пароль" %>
+        <%= f.password_field :password, required: true %>
+      </div>
+
+      <%= f.submit "Войти", class: "btn" %>
+    <% end %>
+  </div>
+</div>

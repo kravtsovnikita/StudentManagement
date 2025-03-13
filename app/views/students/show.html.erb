@@ -1,0 +1,14 @@
+<div class="student-info-container">
+  <h1>Информация о студенте</h1>
+
+  <div class="student-details">
+    <p><strong>ФИО:</strong> <%= @student.full_name %></p>
+    <p><strong>Группа:</strong> <%= @student.group %></p>
+    <p><strong>Посещаемость:</strong> <%= number_to_percentage(@student.attendance, precision: 0) %></p>
+  </div>
+
+  <div class="student-actions">
+    <%= link_to 'Редактировать', edit_student_path(@student), class: 'btn edit' %>
+    <%= link_to 'Вернуться к списку', students_path, class: 'btn back' %>
+  </div>
+</div>

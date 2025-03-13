@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Student Management" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    
+  </head>
+
+  <body>
+    <% if session[:user_id] == "admin" %>
+      <!-- Кнопка ☰ (справа) -->
+      <button id="menuToggle" class="burger-btn">☰</button>
+
+      <!-- Меню справа -->
+      <div id="sideMenu" class="side-menu">
+        <button id="closeMenu" class="close-btn">✖</button>
+        <%= link_to "Профиль", profile_path, class: "menu-item" %>
+        <%= link_to "Список студентов", students_path, class: "menu-item" %>
+        <%= link_to "Расписание", schedule_path, class: "menu-item" %>
+        <%= link_to "Дисциплины", disciplines_path, class: "menu-item" %>
+        <%= link_to 'Выйти', logout_path, class: 'menu-item', data: { turbo_method: :delete, turbo_confirm: 'Вы уверены?' } %>
+      </div>
+    <% end %>
+
+    <%= yield %>
+    <%= javascript_importmap_tags %>
+
+    <script>
+  function setupMenu() {
+    var menuToggle = document.getElementById("menuToggle");
+    var closeMenu = document.getElementById("closeMenu");
+    var sideMenu = document.getElementById("sideMenu");
+
+    if (menuToggle && closeMenu && sideMenu) {
+      // Удаляем старые обработчики, чтобы не дублировать события
+      menuToggle.replaceWith(menuToggle.cloneNode(true));
+      closeMenu.replaceWith(closeMenu.cloneNode(true));
+
+      menuToggle = document.getElementById("menuToggle");
+      closeMenu = document.getElementById("closeMenu");
+
+      menuToggle.addEventListener("click", function(event) {
+        event.stopPropagation();
+        sideMenu.classList.toggle("active");
+      });
+
+      closeMenu.addEventListener("click", function(event) {
+        event.stopPropagation();
+        sideMenu.classList.remove("active");
+      });
+
+      document.addEventListener("click", function(event) {
+        if (!sideMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+          sideMenu.classList.remove("active");
+        }
+      });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", setupMenu);
+  document.addEventListener("turbo:load", setupMenu); // Перезапускаем после обновления Turbo
+</script>
+
+  </body>
+</html>

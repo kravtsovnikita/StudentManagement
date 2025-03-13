@@ -1,0 +1,643 @@
+/* Общие стили */
+body {
+    font-family: 'Inter', sans-serif;
+    background: url('/images/background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    background-color: #f8f9fc;
+    color: #333;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .container {
+    width: 90%;
+    max-width: 600px;
+    margin: 50px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Стили для формы */
+  .auth-form {
+    text-align: center;
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .auth-form h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 27px;
+  }
+  
+  .auth-form label {
+    display: block;
+    font-weight: bold;
+    margin: 10px 0 5px;
+    text-align: left;
+  }
+  
+  .auth-form input {
+    width: 90%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+  }
+  
+  .auth-form input:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+  }
+  
+  .auth-form input[type="submit"] {
+    width: 55%;
+    padding: 14px;
+    margin-top: 25px;
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.auth-form input[type="submit"]:hover {
+    background: linear-gradient(135deg, #0056b3, #004099);
+    transform: scale(1.02);
+}
+  
+  .flash-message.alert {
+    background-color: #ffdddd;
+    color: #d9534f;
+    border: 1px solid #d9534f;
+  }
+  
+  .flash-message.notice {
+    background-color: #ddffdd;
+    color: #28a745;
+    border: 1px solid #28a745;
+  }
+  
+  /* Удаление :disabled, чтобы кнопка всегда была доступна */
+  .auth-form input[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  
+  /* Контейнер таблицы */
+.table-container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Заголовок */
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 20px;
+  }
+  
+  /* Стили для таблицы */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  th, td {
+    padding: 12px 15px;
+    text-align: left;
+  }
+  
+  th {
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+  }
+  
+  th:hover {
+    background: #364c61;
+  }
+  
+  tr:nth-child(even) {
+    background: #f2f2f2;
+  }
+  
+  tr:hover {
+    background: #eaf4ff;
+  }
+  
+  /* Кнопки действий */
+  .action-buttons {
+    text-align: center;
+  }
+  
+  .btn {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    transition: 0.3s;
+  }
+  
+  .btn.edit {
+    background: #28a745;
+  }
+  
+  .btn.edit:hover {
+    background: #218838;
+  }
+  
+  .btn.delete {
+    background: #dc3545;
+  }
+  
+  .btn.delete:hover {
+    background: #c82333;
+  }
+  
+  /* Кнопка добавления */
+.btn.add {
+    background: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+  }
+  
+  .btn.add:hover {
+    background: #2c3e50;
+  }
+  
+  .table-container {
+    width: 90%;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+  }
+  
+  .table-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+  }
+  
+  .btn {
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+  }
+  
+  .btn.add {
+    background: #007bff;
+    color: white;
+  }
+  
+  .btn.reset {
+    background: #f8d7da;
+    color: #721c24;
+  }
+  
+  .btn.edit {
+    background: #ffc107;
+    color: black;
+  }
+  
+  .btn.delete {
+    background: #dc3545;
+    color: white;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  
+  th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+  }
+  
+  th {
+    background: #2c3e50;
+    color: white;
+  }
+  
+  .action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+  }
+  
+  .form-container {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .form-group {
+    margin-bottom: 15px;
+  }
+  
+  .form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+  
+  .form-control {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+  }
+  
+  .form-actions {
+    text-align: center;
+    margin-top: 20px;
+  }
+  
+  .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+  }
+  
+  .btn.submit {
+    background-color: #4CAF50;
+    color: white;
+  }
+  
+  .btn.cancel {
+    background-color: #ccc;
+    color: black;
+    margin-left: 10px;
+  }
+  
+  .btn:hover {
+    opacity: 0.8;
+  }
+
+  th a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+/* Контейнер информации о студенте */
+.student-info-container {
+  width: 60%;
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Заголовок */
+.student-info-container h1 {
+  text-align: center;
+  color: #007bff;
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Данные студента */
+.student-details {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.student-details b {
+  color: #0056b3;
+}
+
+/* Кнопки */
+.student-actions {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.student-actions .btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+.btn.edit {
+  background: #ffc107;
+  color: black;
+}
+
+.btn.edit:hover {
+  background: #e0a800;
+}
+
+.btn.back {
+  background: #007bff;
+  color: white;
+}
+
+.btn.back:hover {
+  background: #0056b3;
+}
+
+/* Кнопки в меню */
+.menu-item {
+  display: block;
+  padding: 10px;
+  background: #007bff;
+  color: white;
+  text-align: center;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+.menu-item:hover {
+  background: #0056b3;
+}
+
+/* Кнопка закрытия */
+.close-btn {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Бургер-кнопка (☰ справа) */
+.burger-btn {
+  position: fixed;
+  color: #007bff;
+  top: 15px;
+  right: 20px;
+  width: 50px; /* Явно задаем ширину */
+  height: 50px; /* Явно задаем высоту */
+  background: none;
+  border: none;
+  font-size: 40px;
+  cursor: pointer;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* Эффект при наведении */
+.burger-btn:hover {
+  color: #0056b3; /* Синий цвет */
+}
+
+/* Активное состояние, когда меню открыто */
+.burger-btn.active {
+  color: #0056b3; /* Можно выбрать любой цвет */
+}
+
+/* Меню справа (изначально скрыто) */
+.side-menu {
+  position: fixed;
+  top: 2.5%;
+  right: -30%; /* Прячем за экраном */
+  width: 200px;
+  height: 35%;
+  background: white;
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
+  transition: right 0.1s ease-in-out;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-top-left-radius: 10px; /* Округляем верхний левый угол */
+  border-bottom-left-radius: 10px; /* Округляем нижний левый угол */
+}
+
+/* Открытое меню */
+.side-menu.active {
+  right: 0;
+}
+
+/* Кнопка закрытия (✖) */
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  align-self: flex-end;
+  color: red;
+}
+
+/* Элементы меню */
+.menu-item {
+  display: block;
+  margin-top: 15px;
+  text-decoration: none;
+  font-size: 18px;
+  color: rgb(255, 255, 255);
+  padding: 10px;
+}
+
+/* Чтобы меню точно не вылезало */
+html, body {
+  overflow-x: hidden;
+}
+
+.schedule-container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 30px auto;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Заголовок "Расписание занятий" */
+.schedule-container h1 {
+  text-align: center;
+  color: #2c3e50;
+  font-size: 2em;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Оформление заголовка недели */
+.schedule-week {
+  text-align: center;
+  color: #222;
+  font-size: 22px;
+  font-weight: bold;
+  background: #f8f9fa;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 20px auto;
+  width: fit-content;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Оформление даты (день недели, число, месяц, год) */
+.schedule-date {
+  color: #444;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 8px 0;
+  margin-left: 10px;
+  border-bottom: 2px solid #ddd;
+}
+
+/* Таблица расписания */
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.schedule-table th, 
+.schedule-table td {
+  padding: 12px 15px;
+  text-align: center;
+  border: 1px solid #ddd;
+}
+
+.schedule-table th {
+  background: #007bff;
+  color: white;
+}
+
+.schedule-table th:hover {
+  background: #0056b3;
+}
+
+.schedule-table tr:nth-child(even) {
+  background: #f2f2f2;
+}
+
+.schedule-table tr:hover {
+  background: #eaf4ff;
+}
+
+/* Кнопка "Удалить" */
+.btn.schedule-delete {
+  background: #dc3545;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn.schedule-delete:hover {
+  background: #c82333;
+}
+
+.schedule-day {
+  background: #ffffff;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.schedule-day-header {
+  background: #2c3e50;
+  color: white;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2em;
+  border-radius: 8px 8px 0 0;
+}
+
+.schedule-lesson {
+  display: flex;
+  background: #f9f9f9;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.schedule-time {
+  background: #007bff;
+  color: white;
+  padding: 10px;
+  width: 80px;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 4px;
+  margin-right: 10px;
+}
+
+.schedule-subject {
+  font-weight: bold;
+}
+
+.grade-cell {
+  cursor: pointer;
+  background-color: #f9f9f9;
+}
+.grade-cell:hover {
+  background-color: #eaf4ff;
+}

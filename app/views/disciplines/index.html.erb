@@ -1,0 +1,99 @@
+<div style="margin-right: 80px;">
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <% @disciplines.each do |discipline| %>
+          <th><%= discipline.name %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% @students.sort_by(&:full_name).each do |student| %>
+        <tr>
+          <th><%= student.full_name %></th>
+
+          <% @disciplines.each do |discipline| %>
+            <% grade = Grade.find_by(student: student, discipline: discipline) %>
+            <% raw_average = grade&.average %>
+
+            <!-- Если raw_average=nil => ячейка пустая, иначе показываем число -->
+            <% display_value = raw_average.nil? ? "" : raw_average %>
+
+            <td class="grade-cell"
+                data-student-id="<%= student.id %>"
+                data-discipline-id="<%= discipline.id %>">
+              <%= display_value %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<script>
+  function setupGradeCells() {
+    const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+    const cells = document.querySelectorAll('.grade-cell');
+
+    cells.forEach(cell => {
+      if (!cell.dataset.bound) {
+        cell.dataset.bound = 'true';
+
+        cell.addEventListener('click', function() {
+          let oldValue = cell.textContent.trim();
+          // Если пусто, считаем 0
+          if (oldValue === '') oldValue = '0';
+
+          const newValue = prompt('Введите средний балл (0–5):', oldValue);
+          if (newValue === null) return; // Нажали «Отмена»
+
+          const parsedValue = parseFloat(newValue);
+
+          // Проверяем, что число в диапазоне 0..5
+          if (isNaN(parsedValue) || parsedValue < 0 || parsedValue > 5) {
+            alert('Неверный балл! Нужно число от 0 до 5.');
+            return;
+          }
+
+          // Если пользователь вводит 0 => сохраняем в базе nil
+          let payloadValue = (parsedValue === 0) ? null : parsedValue;
+
+          fetch('/grades', {
+            method: 'POST', // Или PATCH, смотри как у тебя настроено
+            headers: {
+              'Content-Type': 'application/json',
+              'X-CSRF-Token': token
+            },
+            body: JSON.stringify({
+              student_id: cell.dataset.studentId,
+              discipline_id: cell.dataset.disciplineId,
+              average: payloadValue
+            })
+          })
+          .then(response => response.json())
+          .then(data => {
+            if (data.success) {
+              // Отображаем именно то, что ввёл пользователь (или пусто при null)
+              if (payloadValue === null) {
+                cell.textContent = '';
+              } else {
+                cell.textContent = data.average;
+              }
+            } else {
+              alert('Ошибка при сохранении: ' + data.errors.join(', '));
+            }
+          })
+          .catch(err => {
+            console.error(err);
+            alert('Ошибка сети');
+          });
+        });
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', setupGradeCells);
+  document.addEventListener('turbo:load', setupGradeCells);
+</script>
